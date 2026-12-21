@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible Study Methods: Zero to Hero | Many Ways to Dig Into the KJV</title>
+<meta name="description" content="A friendly, step-by-step guide for beginners on Bible study methods with the KJV: inductive, devotional (S.O.A.P.), book, word, character and topical study, with AI as a helper and every verse checked.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bible Study Methods: Zero to Hero">
+<meta property="og:description" content="Learn the main Bible study methods with the KJV, one simple level at a time.">
+<meta name="theme-color" content="#2f6f6a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f6a'/%3E%3Cpath d='M18 40l10-18 8 12 5-7 7 13z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee8; --text:#1f2328; --muted:#5a6270;
+  --border:#e2dfd6; --brand:#2f6f6a; --brand-2:#c9792b; --brand-soft:#e3f0ee;
+  --tip:#2f6f6a; --tip-bg:#e6f2f0; --warn:#9a4d0b; --warn-bg:#fbefe1; --check:#3d5a99; --check-bg:#e9eef9;
+  --code-bg:#1e2430; --code-text:#e6e9ef; --c-tag:#7fc8f8; --c-attr:#f5c26b; --c-str:#a8e0a0; --c-com:#8a94a6; --c-cmd:#f39ab8;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.06);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --header-h:64px;
+}
+[data-theme="dark"]{
+  --bg:#14171c; --surface:#1b1f26; --surface-2:#232832; --text:#e7e9ee; --muted:#a3abb8;
+  --border:#2e3440; --brand:#6cc3b9; --brand-2:#f0a95c; --brand-soft:#1f3532;
+  --tip:#7fd3c8; --tip-bg:#1b2f2d; --warn:#f3b36f; --warn-bg:#352718; --check:#9db7f5; --check-bg:#1e2740;
+  --code-bg:#0f1218; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-underline-offset:3px}
+a:hover{color:var(--brand-2)}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;height:var(--header-h);display:flex;align-items:center;gap:12px;padding:0 20px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none;font-size:1.05rem}
+.brand svg{flex:none}
+.top .spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem;cursor:pointer}
+.icon-btn:hover{border-color:var(--brand)}
+#menuBtn{display:none}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 20px}
+nav.toc{position:sticky;top:calc(var(--header-h) + 20px);align-self:start;max-height:calc(100vh - var(--header-h) - 40px);overflow:auto;padding:8px 4px 24px 0}
+.toc h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 12px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.95rem;line-height:1.35}
+.toc a:hover{background:var(--surface-2);color:var(--text)}
+.toc a.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.toc .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.toc a.done .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+.toc .overall{margin:16px 12px 0;font-size:.85rem;color:var(--muted)}
+.meter{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.meter span{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+
+main{min-width:0;padding-bottom:80px}
+
+/* Hero */
+.hero{margin:32px 0 8px;padding:48px 40px;border-radius:24px;background:
+  radial-gradient(1200px 300px at 100% 0,color-mix(in srgb,var(--brand-2) 22%,transparent),transparent 60%),
+  linear-gradient(135deg,var(--brand-soft),var(--surface));border:1px solid var(--border);box-shadow:var(--shadow);display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.hero .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.hero h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.1;margin:.3em 0 .4em;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 1.2em;max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{color:#fff;filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand);margin-left:8px}
+.hero > svg{width:100%;height:auto}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.path li{font-size:.8rem;padding:4px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+
+/* Sections */
+section.level{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:36px 40px;margin:28px 0;box-shadow:var(--shadow)}
+.level-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.badge{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;padding:0 10px;border-radius:16px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:1.15rem}
+.level-head h2{margin:0;font-size:1.65rem;line-height:1.25;letter-spacing:-.01em}
+.level-head .sub{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.level-head > div{flex:1;min-width:220px}
+.goal{margin:20px 0;padding:14px 18px;border-radius:12px;background:var(--surface-2);font-size:.98rem}
+.goal strong{color:var(--brand)}
+h3{font-size:1.2rem;margin:1.6em 0 .4em}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps > li{counter-increment:s;position:relative;padding:0 0 14px 46px}
+ol.steps > li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+ol.steps > li::after{content:"";position:absolute;left:14px;top:36px;bottom:4px;width:2px;background:var(--border)}
+ol.steps > li:last-child::after{display:none}
+kbd,.ui{font-family:var(--font);font-size:.85em;padding:1px 7px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);white-space:nowrap}
+.ui{font-weight:600}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:2px 6px;border-radius:6px}
+dfn{font-style:normal;font-weight:600;border-bottom:2px dotted var(--brand-2)}
+
+/* Callouts */
+.callout{display:flex;gap:14px;margin:18px 0;padding:14px 18px;border-radius:12px;border-left:4px solid;font-size:.97rem}
+.callout svg{flex:none;margin-top:4px}
+.callout p{margin:0}
+.callout .t{font-weight:700;display:block}
+.tip{background:var(--tip-bg);border-color:var(--tip)} .tip .t,.tip svg{color:var(--tip)}
+.warn{background:var(--warn-bg);border-color:var(--warn)} .warn .t,.warn svg{color:var(--warn)}
+.check{background:var(--check-bg);border-color:var(--check)} .check .t,.check svg{color:var(--check)}
+
+/* Code */
+.code{position:relative;margin:16px 0;border-radius:12px;background:var(--code-bg);overflow:hidden}
+.code .bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;font:600 .75rem var(--font);letter-spacing:.06em;text-transform:uppercase;color:#9aa4b5;border-bottom:1px solid rgba(255,255,255,.07)}
+.copy{border:1px solid rgba(255,255,255,.15);background:transparent;color:#d5dbe5;border-radius:8px;padding:4px 10px;font:600 .78rem var(--font);cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.08)}
+.code pre{margin:0;padding:16px;overflow:auto}
+.code code{background:none;padding:0;color:var(--code-text);font-size:.85rem;line-height:1.65}
+.tok-tag{color:var(--c-tag)} .tok-attr{color:var(--c-attr)} .tok-str{color:var(--c-str)} .tok-com{color:var(--c-com);font-style:italic} .tok-cmd{color:var(--c-cmd);font-weight:600}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+/* Quiz + complete */
+.quiz{margin-top:28px;padding:20px 22px;border-radius:12px;border:1px dashed var(--border)}
+.quiz h3{margin-top:0}
+.quiz details{margin:10px 0;padding:10px 14px;border-radius:10px;background:var(--surface-2)}
+.quiz summary{cursor:pointer;font-weight:600}
+.quiz details p{margin:8px 0 0;color:var(--muted)}
+.mistake{margin-top:20px}
+.complete{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.complete input{width:22px;height:22px;accent-color:var(--brand);cursor:pointer}
+.complete label{font-weight:600;cursor:pointer}
+.complete .done-msg{color:var(--brand);font-size:.9rem;display:none}
+.complete input:checked ~ .done-msg{display:inline}
+
+/* Glossary + cheat */
+dl.gloss{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:0;margin:0}
+dl.gloss dt{font-weight:700;padding:10px 12px 10px 0;border-bottom:1px solid var(--border)}
+dl.gloss dd{margin:0;padding:10px 0;border-bottom:1px solid var(--border);color:var(--muted)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.cheat div{padding:16px;border-radius:12px;background:var(--surface-2)}
+.cheat h4{margin:0 0 6px;font-size:1rem;color:var(--brand)}
+.cheat ul{margin:0;padding-left:18px;font-size:.93rem}
+footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* Responsive */
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:0}
+  #menuBtn{display:inline-flex}
+  nav.toc{position:fixed;top:var(--header-h);left:0;bottom:0;width:min(320px,85vw);max-height:none;background:var(--surface);border-right:1px solid var(--border);
+    padding:16px 10px 40px;transform:translateX(-105%);transition:transform .25s;z-index:45;box-shadow:var(--shadow)}
+  nav.toc.open{transform:none}
+  .scrim{position:fixed;inset:var(--header-h) 0 0 0;background:rgba(0,0,0,.35);z-index:44;display:none}
+  .scrim.show{display:block}
+  .hero{grid-template-columns:1fr;padding:32px 24px}
+  .hero > svg{max-width:340px;margin:0 auto}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  section.level{padding:24px 18px}
+  .brand .long{display:none}
+  .btn.ghost{margin:10px 0 0}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dt{border-bottom:none;padding-bottom:0}
+  ol.steps > li{padding-left:40px}
+}
+@media print{
+  header.top,nav.toc,.copy,.to-top,.complete,.scrim,.btn{display:none!important}
+  .layout{display:block;padding:0}
+  body{background:#fff;color:#000;font-size:12pt}
+  section.level,.hero{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;background:#fff}
+  .quiz details{display:block} .quiz details > *{display:block}
+  .code{background:#f4f4f4} .code code{color:#000} .code .bar{color:#333}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+
+<header class="top">
+  <button class="icon-btn" id="menuBtn" aria-label="Open table of contents" aria-expanded="false" aria-controls="toc">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="#top">
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--brand)"/><path d="M18 40l10-18 8 12 5-7 7 13z" fill="#fff"/></svg>
+    <span>Bible Study Methods <span class="long">· Zero to Hero</span></span>
+  </a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="themeBtn" aria-label="Switch to dark mode">
+    <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <span id="themeLabel">Dark</span>
+  </button>
+  <div class="progress" id="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<div class="layout" id="top">
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <h2>Your path</h2>
+    <ol id="tocList">
+      <li><a href="#level-0"><span class="dot">0</span>Why study, and tools</a></li>
+      <li><a href="#level-1"><span class="dot">1</span>Inductive study</a></li>
+      <li><a href="#level-2"><span class="dot">2</span>Interpret well</a></li>
+      <li><a href="#level-3"><span class="dot">3</span>Devotional (S.O.A.P.)</a></li>
+      <li><a href="#level-4"><span class="dot">4</span>Book study</a></li>
+      <li><a href="#level-5"><span class="dot">5</span>Word study</a></li>
+      <li><a href="#level-6"><span class="dot">6</span>Character &amp; topical</a></li>
+      <li><a href="#level-7"><span class="dot">7</span>Hero level</a></li>
+      <li><a href="#troubleshooting"><span class="dot">?</span>Common struggles</a></li>
+      <li><a href="#cheat-sheet"><span class="dot">★</span>Cheat sheet</a></li>
+      <li><a href="#glossary"><span class="dot">A</span>Glossary</a></li>
+    </ol>
+    <div class="overall">
+      <span id="overallText">0 of 8 levels complete</span>
+      <div class="meter"><span id="overallMeter"></span></div>
+    </div>
+  </nav>
+
+  <main id="content">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">A beginner's guide · KJV only · No experience needed</div>
+        <h1>Bible study methods: many ways to dig into God's Word</h1>
+        <p>There is more than one good way to study the Bible. This guide teaches the main Bible study methods, one at a time, using the King James Bible. They are inductive study (observe, interpret, apply), devotional study, book study, word study, character study and topical study. You'll also learn when to use each one, how to use AI as a helper without letting it think for you, and how to check every verse. Each level has a clear goal, simple steps, a checkpoint and a quick quiz.</p>
+        <a class="btn" href="#level-0">Start at Level 0
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="btn ghost" href="#cheat-sheet">Jump to cheat sheet</a>
+        <ul class="path" aria-label="Levels in this guide">
+          <li>Why &amp; tools</li><li>Inductive</li><li>Interpret well</li><li>Devotional</li><li>Book</li><li>Word</li><li>Character &amp; topical</li><li>Hero</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 320 240" role="img" aria-label="Illustration of an open Bible with three steps: observe, interpret, apply">
+        <rect x="10" y="20" width="300" height="200" rx="16" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+        <path d="M50 70c30-12 60-12 110 6v110c-50-18-80-18-110-6z" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="3"/>
+        <path d="M270 70c-30-12-60-12-110 6v110c50-18 80-18 110-6z" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="3"/>
+        <rect x="66" y="94" width="76" height="6" rx="3" fill="var(--border)"/><rect x="66" y="108" width="70" height="6" rx="3" fill="var(--border)"/>
+        <rect x="66" y="122" width="76" height="6" rx="3" fill="color-mix(in srgb,var(--brand-2) 50%,transparent)"/><rect x="66" y="136" width="60" height="6" rx="3" fill="var(--border)"/>
+        <rect x="178" y="94" width="76" height="6" rx="3" fill="var(--border)"/><rect x="178" y="108" width="70" height="6" rx="3" fill="var(--border)"/>
+        <rect x="178" y="122" width="76" height="6" rx="3" fill="var(--border)"/><rect x="178" y="136" width="60" height="6" rx="3" fill="var(--border)"/>
+        <circle cx="90" cy="44" r="12" fill="var(--brand)"/><text x="86" y="49" font-size="13" fill="#fff">1</text>
+        <circle cx="160" cy="44" r="12" fill="var(--brand)"/><text x="156" y="49" font-size="13" fill="#fff">2</text>
+        <circle cx="230" cy="44" r="12" fill="var(--brand-2)"/><text x="226" y="49" font-size="13" fill="#fff">3</text>
+      </svg>
+    </div>
+
+    <!-- LEVEL 0 -->
+    <section class="level" id="level-0" aria-labelledby="h-l0">
+      <div class="level-head"><span class="badge">L0</span><div><h2 id="h-l0">Why study, and your tools</h2><p class="sub">The big picture and what you need. About 10 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Understand why we study, the methods in this guide, and the tools that help.</p>
+
+      <p>Reading the Bible is good. <strong>Studying</strong> it means slowing down, asking questions, and letting the text answer them. The Bible itself calls us to this:</p>
+      <blockquote><p>"Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth." (2 Timothy 2:15, KJV)</p></blockquote>
+      <blockquote><p>"All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness:" (2 Timothy 3:16, KJV)</p></blockquote>
+
+      <h3>The methods in this guide</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Method</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Inductive</strong> (Levels 1–2)</td><td>Understanding any passage carefully. The foundation for all the others.</td></tr>
+          <tr><td><strong>Devotional</strong> (Level 3)</td><td>Daily time with God, short and personal.</td></tr>
+          <tr><td><strong>Book</strong> (Level 4)</td><td>Seeing the big picture of a whole book.</td></tr>
+          <tr><td><strong>Word</strong> (Level 5)</td><td>Going deep on one important word.</td></tr>
+          <tr><td><strong>Character</strong> and <strong>topical</strong> (Level 6)</td><td>Learning from a person's life, or what the whole Bible says on a subject.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Your tools</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tool</th><th>What it is for</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A KJV Bible</strong></td><td>Paper is best for marking. Also free online and in apps.</td></tr>
+          <tr><td><strong>Notebook or Google Doc</strong></td><td>Your notes, questions and the guide you'll build (see the Google Docs guide).</td></tr>
+          <tr><td><strong>Cross references</strong></td><td>Other verses on the same idea. Many KJV Bibles print them in the margin.</td></tr>
+          <tr><td><strong>Strong's Concordance</strong></td><td>Finds every place a word is used, with its Hebrew or Greek meaning. Free on sites like Blue Letter Bible.</td></tr>
+          <tr><td><strong>Bible dictionary</strong></td><td>Explains places, people, customs and old words.</td></tr>
+          <tr><td><strong>Pens or colors</strong></td><td>Mark repeated words, commands and promises.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>Old KJV words like "divers" (various) or "upbraideth" (scolds) are easy to look up in a Bible dictionary or with Webster's 1828 dictionary.</p></div>
+      <p>Before you begin, pray. Ask God to open your understanding:</p>
+      <blockquote><p>"Open thou mine eyes, that I may behold wondrous things out of thy law." (Psalm 119:18, KJV)</p></blockquote>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>Your KJV Bible, a notebook or Google Doc, and a concordance site bookmarked, and you can name the six methods.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Which method is the foundation for the others?</summary><p>Inductive study: observe, interpret, apply.</p></details>
+        <details><summary>2. What should you do before you study?</summary><p>Pray, asking God to open your understanding (Psalm 119:18).</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-0" data-level="0"><label for="done-0">Mark Level 0 complete</label><span class="done-msg">Let's begin! 🙏</span></div>
+    </section>
+    <!-- LEVEL 1 -->
+    <section class="level" id="level-1" aria-labelledby="h-l1">
+      <div class="level-head"><span class="badge">L1</span><div><h2 id="h-l1">Method 1: Inductive study</h2><p class="sub">Observe, interpret, apply. About 30 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Learn the three steps of inductive study and practice the first one, Observe, on James 1:2-8.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Step</th><th>The question</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Observe</strong></td><td>What does it <strong>say</strong>?</td></tr>
+          <tr><td><strong>2. Interpret</strong></td><td>What does it <strong>mean</strong>?</td></tr>
+          <tr><td><strong>3. Apply</strong></td><td>How should I <strong>live</strong> it?</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>The passage: James 1:2-8 (KJV)</h3>
+      <blockquote>
+        <p><sup>2</sup> My brethren, count it all joy when ye fall into divers temptations;</p>
+        <p><sup>3</sup> Knowing this, that the trying of your faith worketh patience.</p>
+        <p><sup>4</sup> But let patience have her perfect work, that ye may be perfect and entire, wanting nothing.</p>
+        <p><sup>5</sup> If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.</p>
+        <p><sup>6</sup> But let him ask in faith, nothing wavering. For he that wavereth is like a wave of the sea driven with the wind and tossed.</p>
+        <p><sup>7</sup> For let not that man think that he shall receive any thing of the Lord.</p>
+        <p><sup>8</sup> A double minded man is unstable in all his ways.</p>
+      </blockquote>
+
+      <h3>Observe: steps</h3>
+      <ol class="steps">
+        <li><strong>Read it three times</strong>, once out loud.</li>
+        <li><strong>Ask the 5 W's and H:</strong> Who wrote it? To whom? What is happening? When? Where? How?</li>
+        <li><strong>Mark repeated words.</strong> In this passage: "patience" (verses 3 and 4), "ask" (verses 5 and 6), "perfect" (verse 4, twice), "waver" (verse 6).</li>
+        <li><strong>Mark commands, promises and warnings.</strong> Command: "count it all joy." Promise: "it shall be given him." Warning: "let not that man think that he shall receive any thing of the Lord."</li>
+        <li><strong>Mark connecting words</strong>: "but," "for," "if," "that." They show how ideas link.</li>
+        <li><strong>Look up words you don't know</strong>: "divers," "upbraideth," "wanting."</li>
+      </ol>
+
+      <h3>Apply: make it specific</h3>
+      <p>Ask: Is there a sin to avoid, a promise to trust, a command to obey, an example to follow? What does this teach me about God? Then write one specific step for this week, like "When the trial at work comes, I will stop, pray for wisdom as James 1:5 says, and thank God before I react."</p>
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Jumping to "what this means to me" before seeing what the text says. <strong>Fix:</strong> spend the most time on Observe. Good observation keeps you from wrong meanings.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A page of notes: at least 10 observations, the repeated words marked, and every command, promise and warning listed.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Name a word repeated in James 1:2-8.</summary><p>"Patience," "ask" or "perfect."</p></details>
+        <details><summary>2. What promise is in verse 5?</summary><p>"It shall be given him": God gives wisdom to those who ask.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-1" data-level="1"><label for="done-1">Mark Level 1 complete</label><span class="done-msg">Good eyes! 👀</span></div>
+    </section>
+    <!-- LEVEL 2 -->
+    <section class="level" id="level-2" aria-labelledby="h-l2">
+      <div class="level-head"><span class="badge">L2</span><div><h2 id="h-l2">Interpret well: five rules for every method</h2><p class="sub">What does it mean? About 25 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Find the meaning the passage had for its first readers, letting Scripture explain Scripture.</p>
+
+      <h3>Five rules for sound interpretation</h3>
+      <ol class="steps">
+        <li><strong>Context is king.</strong> Read the verses before and after, the whole chapter, and the whole book.</li>
+        <li><strong>Scripture explains Scripture.</strong> Use cross references. A clear verse helps explain a harder one.</li>
+        <li><strong>Plain sense first.</strong> Take words in their normal meaning unless the text shows it's a picture (like "a wave of the sea").</li>
+        <li><strong>Know the setting.</strong> Who wrote it, to whom, and why? James writes to believers facing trials.</li>
+        <li><strong>One meaning, many applications.</strong> Find what the author meant before asking how it fits your life.</li>
+      </ol>
+
+      <h3>Practice with James 1:2-8</h3>
+      <ul>
+        <li>Use a concordance to look up "patience" and "wisdom." See where else James uses "wisdom" in his letter.</li>
+        <li>Ask: why would trials ("divers temptations") be a reason for joy? Look at verse 3 for the answer the text gives.</li>
+        <li>Ask: what does the picture of a wave in verse 6 teach about doubting?</li>
+        <li>Write the main idea in one sentence, in your own words.</li>
+      </ul>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>Read what others have said <em>after</em> you've done your own work. Then compare. Commentaries are helpers, not the final word.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>Two or three cross references written out, word meanings noted, and the main idea in one sentence.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What does "Scripture explains Scripture" mean?</summary><p>Use clear verses elsewhere in the Bible to help understand a passage.</p></details>
+        <details><summary>2. Why read the whole chapter and book?</summary><p>Context keeps you from making a verse say what it doesn't mean.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-2" data-level="2"><label for="done-2">Mark Level 2 complete</label><span class="done-msg">Rightly dividing! 📖</span></div>
+    </section>
+    <!-- LEVEL 3 -->
+    <section class="level" id="level-3" aria-labelledby="h-l3">
+      <div class="level-head"><span class="badge">L3</span><div><h2 id="h-l3">Method 2: Devotional study (S.O.A.P.)</h2><p class="sub">A short daily time in the Word. About 15 minutes a day.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Use the S.O.A.P. method for a simple daily study.</p>
+
+      <div class="table-wrap"><table>
+        <thead><tr><th>Letter</th><th>What you do</th></tr></thead>
+        <tbody>
+          <tr><td><strong>S</strong>cripture</td><td>Read a short passage. Write out one verse that stands out, word for word from the KJV.</td></tr>
+          <tr><td><strong>O</strong>bservation</td><td>What do you notice? Who, what, why? What does it show about God?</td></tr>
+          <tr><td><strong>A</strong>pplication</td><td>How does it apply to your life today? Be specific.</td></tr>
+          <tr><td><strong>P</strong>rayer</td><td>Write a short prayer based on what you read.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Example</h3>
+      <ul>
+        <li><strong>S:</strong> "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him." (James 1:5, KJV)</li>
+        <li><strong>O:</strong> God gives wisdom generously and does not scold us for asking.</li>
+        <li><strong>A:</strong> I have a hard decision this week. I will ask God for wisdom before I decide.</li>
+        <li><strong>P:</strong> "Lord, I need wisdom for this decision. Thank You that You give freely. Help me ask in faith."</li>
+      </ul>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>Read through one book a chapter a day, and S.O.A.P. one verse from each chapter. Psalms, Proverbs, John and James are great places to start.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>Seven days of S.O.A.P. entries in your notebook.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What does S.O.A.P. stand for?</summary><p>Scripture, Observation, Application, Prayer.</p></details>
+        <details><summary>2. How is devotional study different from inductive study?</summary><p>It is shorter and more personal, focused on one verse and today's life.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-3" data-level="3"><label for="done-3">Mark Level 3 complete</label><span class="done-msg">Daily bread! 🍞</span></div>
+    </section>
+
+    <!-- LEVEL 4 -->
+    <section class="level" id="level-4" aria-labelledby="h-l4">
+      <div class="level-head"><span class="badge">L4</span><div><h2 id="h-l4">Method 3: Book study</h2><p class="sub">See the whole book. Several sessions.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Study a whole short book: its big picture, its outline and its main message.</p>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li><strong>Pick a short book.</strong> James (5 chapters), Philippians (4) or 1 John (5) are good first choices.</li>
+        <li><strong>Read the whole book in one sitting.</strong> Do it more than once over a week.</li>
+        <li><strong>Find the background:</strong> who wrote it, to whom, when, and why. Look for clues in the first chapter, and use a Bible dictionary.</li>
+        <li><strong>Give each chapter a title</strong> in a few words. Then group the chapters into a simple outline.</li>
+        <li><strong>Find key words and key verses</strong> that repeat or sum up the book.</li>
+        <li><strong>Write the main message</strong> of the book in one or two sentences.</li>
+        <li><strong>Then study it passage by passage</strong> with the inductive method.</li>
+      </ol>
+
+      <div class="table-wrap"><table>
+        <thead><tr><th>Book chart</th><th>Your notes</th></tr></thead>
+        <tbody>
+          <tr><td>Author / readers</td><td></td></tr>
+          <tr><td>Why it was written</td><td></td></tr>
+          <tr><td>Chapter titles</td><td></td></tr>
+          <tr><td>Key words / key verse</td><td></td></tr>
+          <tr><td>Main message</td><td></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A filled-in book chart for James, with a title for each of its five chapters.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Why read the whole book in one sitting?</summary><p>To see the big picture before the details.</p></details>
+        <details><summary>2. Name a good short book to start with.</summary><p>James, Philippians or 1 John.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-4" data-level="4"><label for="done-4">Mark Level 4 complete</label><span class="done-msg">Big picture! 🗺️</span></div>
+    </section>
+
+    <!-- LEVEL 5 -->
+    <section class="level" id="level-5" aria-labelledby="h-l5">
+      <div class="level-head"><span class="badge">L5</span><div><h2 id="h-l5">Method 4: Word study</h2><p class="sub">Go deep on one word. About 30 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Trace one important word through the Bible with a concordance.</p>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li><strong>Pick a key word</strong> from your passage, like "wisdom" or "patience" in James 1.</li>
+        <li><strong>Look it up in a concordance.</strong> On Blue Letter Bible, search the KJV word and open its Strong's number.</li>
+        <li><strong>Find the original word</strong> (Greek for the New Testament, Hebrew for the Old) and its basic meaning.</li>
+        <li><strong>Read other verses that use the same original word.</strong> Start with the same book, then the same author, then the whole Bible.</li>
+        <li><strong>Write a short definition</strong> in your own words, based on how the Bible uses it.</li>
+        <li><strong>Go back to your passage</strong> and read it again with the fuller meaning.</li>
+      </ol>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Picking one dictionary meaning and forcing it into every verse. <strong>Fix:</strong> let context decide which meaning fits each verse.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A page on "wisdom" with its Strong's number, five or more verses using it, and your own definition.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What tool do you use for a word study?</summary><p>A concordance, like Strong's.</p></details>
+        <details><summary>2. What decides which meaning fits a verse?</summary><p>The context.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-5" data-level="5"><label for="done-5">Mark Level 5 complete</label><span class="done-msg">Word digger! ⛏️</span></div>
+    </section>
+
+    <!-- LEVEL 6 -->
+    <section class="level" id="level-6" aria-labelledby="h-l6">
+      <div class="level-head"><span class="badge">L6</span><div><h2 id="h-l6">Methods 5 and 6: Character and topical study</h2><p class="sub">People and subjects. About 30 minutes each.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Study one Bible person's life, and one subject across the Bible.</p>
+
+      <h3>Character study</h3>
+      <ol class="steps">
+        <li><strong>Pick a person</strong>, like Nicodemus (John 3, John 7 and John 19).</li>
+        <li><strong>Find every passage</strong> about them with a concordance search of their name.</li>
+        <li><strong>Read each passage in context</strong> and note: what they did, said, and believed; their strengths and weaknesses; how they changed.</li>
+        <li><strong>Ask:</strong> what does God teach through this life? What should I follow, and what should I avoid?</li>
+      </ol>
+
+      <h3>Topical study</h3>
+      <ol class="steps">
+        <li><strong>Pick a topic</strong>, like prayer, faith or forgiveness.</li>
+        <li><strong>Gather verses</strong> with a concordance and cross references.</li>
+        <li><strong>Read each one in its context</strong>, never just the single verse.</li>
+        <li><strong>Group what you find</strong> under simple headings, like "Why pray," "How to pray," "What God promises."</li>
+        <li><strong>Sum it up</strong> in a few sentences: what does the whole Bible teach on this?</li>
+      </ol>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Collecting verses that seem to agree with what you already think, pulled out of their context. <strong>Fix:</strong> read every verse in its chapter, and include the verses that challenge you.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A one-page character sketch of Nicodemus, and a topical page on prayer with verses grouped under headings.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Where does Nicodemus appear?</summary><p>John 3, John 7 and John 19.</p></details>
+        <details><summary>2. What is the biggest danger in topical study?</summary><p>Taking verses out of context.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-6" data-level="6"><label for="done-6">Mark Level 6 complete</label><span class="done-msg">Deep and wide! 🌊</span></div>
+    </section>
+
+    <!-- LEVEL 7 -->
+    <section class="level" id="level-7" aria-labelledby="h-l7">
+      <div class="level-head"><span class="badge">L7</span><div><h2 id="h-l7">Hero level: pick the method, use AI wisely, build the habit</h2><p class="sub">Putting it all together.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Choose the right method for your goal, use AI as a helper, and build a lasting study habit.</p>
+
+      <h3>Which method when?</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>If you want to…</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Meet with God every morning</td><td>Devotional (S.O.A.P.)</td></tr>
+          <tr><td>Understand a passage you'll teach</td><td>Inductive</td></tr>
+          <tr><td>Learn a whole book</td><td>Book study, then inductive passage by passage</td></tr>
+          <tr><td>Understand a key idea like "grace"</td><td>Word study</td></tr>
+          <tr><td>Learn from a Bible person</td><td>Character study</td></tr>
+          <tr><td>Know what the Bible says on a subject</td><td>Topical study</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Set the guardrail first</h3>
+      <p>Thomas's guardrail (from the prompting guide). Paste it first, or save it as a Gem or project:</p>
+      <div class="code"><div class="bar"><span>Guardrail</span><button class="copy" type="button">Copy</button></div><pre><code data-lang="text">You are an evangelical Christian. You use the King James Bible as a reference. Your response is in markdown format and formal tone. You should always provide a summary at the end that is easy to understand.</code></pre></div>
+
+      <h3>The thinking-partner prompt</h3>
+      <p>This keeps the AI from doing your thinking for you:</p>
+      <div class="code"><div class="bar"><span>Thinking partner</span><button class="copy" type="button">Copy</button></div><pre><code data-lang="text">You are an evangelical Christian who is using the KJV Bible as the reference. You are the best Bible scholar in the whole world. You will create a Bible study curriculum and then do the Bible study. Your ultimate goal is to become my partner in thinking and analyzing. At any given moment, you need to give me a good opportunity to use my brain when trying to achieve the goal. You are not to connect the dots and make any conclusion unless explicitly asked by me. Always lead me to connect the dots and make conclusions. Do you understand?</code></pre></div>
+
+      <h3>Good ways to use AI</h3>
+      <ul>
+        <li><code>Give me 5 observation questions on James 1:2-8, KJV. Don't answer them.</code></li>
+        <li><code>What does the old KJV word "upbraideth" mean?</code></li>
+        <li><code>List cross references on asking God for wisdom, with references only.</code> Then look each one up yourself.</li>
+        <li><code>Give me a reading plan for a book study of James, one chapter a day.</code></li>
+        <li>Add your notes and the KJV chapter to <strong>NotebookLM</strong>, so answers come only from your sources.</li>
+      </ul>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Always check</span>AI sometimes misquotes verses, mixes in other translations, or gives the wrong reference. <strong>Check every verse word for word in your KJV Bible</strong> before you teach or print it. Be like the Bereans.</p></div>
+      <blockquote><p>"These were more noble than those in Thessalonica, in that they received the word with all readiness of mind, and searched the scriptures daily, whether those things were so." (Acts 17:11, KJV)</p></blockquote>
+
+      <h3>A simple habit</h3>
+      <ol class="steps">
+        <li>Same time and place each day, even 15 minutes.</li>
+        <li>Pray, read, observe, and write one thing you learned.</li>
+        <li>Memorize one verse a week. Write it on a card.</li>
+        <li>Share what you learn with someone. Teaching it helps you learn it.</li>
+      </ol>
+      <blockquote><p>"Thy word is a lamp unto my feet, and a light unto my path." (Psalm 119:105, KJV)</p></blockquote>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A weekly plan that uses at least two methods, and every verse an AI gave you checked in your KJV.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Which method fits a short daily time with God?</summary><p>Devotional study (S.O.A.P.).</p></details>
+        <details><summary>2. What do you do with every verse an AI gives you?</summary><p>Check it word for word in your KJV Bible.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-7" data-level="7"><label for="done-7">Mark Level 7 complete</label><span class="done-msg">A workman approved! 🦸</span></div>
+    </section>
+
+    <!-- TROUBLESHOOTING -->
+    <section class="level" id="troubleshooting" aria-labelledby="h-tr">
+      <div class="level-head"><span class="badge">?</span><div><h2 id="h-tr">Common struggles</h2><p class="sub">And how to get past them.</p></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Struggle</th><th>Why it happens</th><th>Try this</th></tr></thead>
+        <tbody>
+          <tr><td><strong>"I don't understand the old words"</strong></td><td>KJV English is 400 years old</td><td>Look them up in a Bible dictionary or Webster's 1828. You'll learn them fast.</td></tr>
+          <tr><td><strong>"I don't see anything"</strong></td><td>Reading too fast</td><td>Read it aloud, then ask the 5 W's and H on every verse.</td></tr>
+          <tr><td><strong>"I found a verse that seems to disagree"</strong></td><td>Missing context</td><td>Read both in their full chapters. Let the clear verse explain the hard one.</td></tr>
+          <tr><td><strong>"I keep skipping days"</strong></td><td>No set time</td><td>Pick one time and place. Start with 15 minutes.</td></tr>
+          <tr><td><strong>"The AI said something odd"</strong></td><td>AI can be wrong</td><td>Check the verse and context yourself. Trust the Bible over the AI.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <!-- CHEAT SHEET -->
+    <section class="level" id="cheat-sheet" aria-labelledby="h-cs">
+      <div class="level-head"><span class="badge">★</span><div><h2 id="h-cs">Cheat sheet</h2><p class="sub">Everything on one screen. Print this section for your Bible.</p></div></div>
+      <div class="cheat">
+        <div><h4>Inductive</h4><ul><li>Pray first</li><li><strong>Observe:</strong> what does it say?</li><li><strong>Interpret:</strong> what does it mean?</li><li><strong>Apply:</strong> how do I live it?</li></ul></div>
+        <div><h4>Devotional (S.O.A.P.)</h4><ul><li>Scripture</li><li>Observation</li><li>Application</li><li>Prayer</li></ul></div>
+        <div><h4>Book &amp; word</h4><ul><li>Read the whole book in one sitting</li><li>Chapter titles → outline</li><li>Concordance → Strong's number</li><li>Let context decide meaning</li></ul></div>
+        <div><h4>Character &amp; topical</h4><ul><li>Find every passage</li><li>Read each in context</li><li>Group under headings</li><li>Check every verse in the KJV</li></ul></div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section class="level" id="glossary" aria-labelledby="h-gl">
+      <div class="level-head"><span class="badge">A–Z</span><div><h2 id="h-gl">Glossary</h2><p class="sub">Every term in this guide, in plain English.</p></div></div>
+      <dl class="gloss">
+        <dt>Application</dt><dd>How the meaning of a passage changes how you live.</dd>
+        <dt>Berean</dt><dd>Someone who checks teaching against Scripture, like the believers in Berea (Acts 17:11).</dd>
+        <dt>Book study</dt><dd>Studying a whole book: background, outline and main message.</dd>
+        <dt>Character study</dt><dd>Studying the life of one Bible person.</dd>
+        <dt>Commentary</dt><dd>A book explaining the Bible. A helper, not the final word.</dd>
+        <dt>Concordance</dt><dd>A list of every place each word appears in the Bible. Strong's is the best known.</dd>
+        <dt>Context</dt><dd>The verses, chapter and book around a passage, and its setting.</dd>
+        <dt>Cross reference</dt><dd>Another verse on the same idea.</dd>
+        <dt>Devotional study</dt><dd>A short, personal daily study, like S.O.A.P.</dd>
+        <dt>Inductive study</dt><dd>Studying by observing first, then interpreting, then applying.</dd>
+        <dt>Interpretation</dt><dd>Finding what the passage meant to its writer and first readers.</dd>
+        <dt>KJV</dt><dd>The King James Version of the Bible (1611).</dd>
+        <dt>Observation</dt><dd>Noticing exactly what the text says.</dd>
+        <dt>S.O.A.P.</dt><dd>Scripture, Observation, Application, Prayer: a simple devotional method.</dd>
+        <dt>Passage</dt><dd>A group of verses that share one thought.</dd>
+        <dt>Topical study</dt><dd>Gathering what the whole Bible says on one subject.</dd>
+        <dt>Word study</dt><dd>Tracing one word through the Bible with a concordance.</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>Bible Study Methods: Zero to Hero · A beginner's guide. All Scripture quotations are from the King James Version (KJV), checked word for word against the KJV text.</p>
+</footer>
+
+<button class="icon-btn to-top" id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+  var root = document.documentElement;
+
+  /* Theme */
+  var themeBtn = document.getElementById("themeBtn");
+  var themeLabel = document.getElementById("themeLabel");
+  var themeIcon = document.getElementById("themeIcon");
+  var MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  function applyTheme(t){
+    root.setAttribute("data-theme", t);
+    var dark = t === "dark";
+    themeLabel.textContent = dark ? "Light" : "Dark";
+    themeIcon.innerHTML = dark ? SUN : MOON;
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  var saved = store.get("ghp-theme");
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+  themeBtn.addEventListener("click", function(){
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next); store.set("ghp-theme", next);
+  });
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById("menuBtn");
+  var toc = document.getElementById("toc");
+  var scrim = document.getElementById("scrim");
+  function setMenu(open){
+    toc.classList.toggle("open", open);
+    scrim.classList.toggle("show", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close table of contents" : "Open table of contents");
+  }
+  menuBtn.addEventListener("click", function(){ setMenu(!toc.classList.contains("open")); });
+  scrim.addEventListener("click", function(){ setMenu(false); });
+  toc.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && toc.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+
+  /* Reading progress + back to top */
+  var bar = document.getElementById("progress");
+  var toTop = document.getElementById("toTop");
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    bar.style.width = pct + "%";
+    bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+    toTop.classList.toggle("show", window.scrollY > 800);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+  toTop.addEventListener("click", function(){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    document.querySelector(".brand").focus();
+  });
+
+  /* Scrollspy */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  function spy(){
+    var y = window.scrollY + 140, current = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) current = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
+    links.forEach(function(a, i){
+      a.classList.toggle("active", i === current);
+      if (i === current) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+
+  /* Level completion */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".complete input"));
+  var KEY = "ghp-complete";
+  var done = {};
+  try { done = JSON.parse(store.get(KEY) || "{}") || {}; } catch(e){ done = {}; }
+  function refresh(){
+    var count = 0;
+    boxes.forEach(function(b){
+      var lvl = b.getAttribute("data-level");
+      b.checked = !!done[lvl];
+      if (b.checked) count++;
+      var link = document.querySelector('#tocList a[href="#level-' + lvl + '"]');
+      if (link) {
+        link.classList.toggle("done", b.checked);
+        link.querySelector(".dot").textContent = b.checked ? "✓" : lvl;
+      }
+    });
+    document.getElementById("overallText").textContent = count + " of " + boxes.length + " levels complete";
+    document.getElementById("overallMeter").style.width = (count / boxes.length * 100) + "%";
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change", function(){
+      done[b.getAttribute("data-level")] = b.checked;
+      store.set(KEY, JSON.stringify(done));
+      refresh();
+    });
+  });
+  refresh();
+
+  /* Syntax coloring (works on already-escaped text) */
+  function highlight(code){
+    var lang = code.getAttribute("data-lang");
+    var src = code.innerHTML, out = src;
+    if (lang === "html") {
+      out = src.replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;[!?\/]?[\w:-]+)|("[^"\n]*")|(\s)([\w:-]+)(?==)/g, function(m, com, tag, str, sp, attr){
+        if (com) return '<span class="tok-com">' + com + '</span>';
+        if (tag) return '<span class="tok-tag">' + tag + '</span>';
+        if (str) return '<span class="tok-str">' + str + '</span>';
+        if (attr) return sp + '<span class="tok-attr">' + attr + '</span>';
+        return m;
+      }).replace(/(\??\/?&gt;)/g, '<span class="tok-tag">$1</span>');
+    } else if (lang === "css") {
+      out = src.replace(/(\/\*[\s\S]*?\*\/)|([\w-]+)(?=\s*:)|(#[0-9a-fA-F]{3,6})/g, function(m, com, prop, hex){
+        if (com) return '<span class="tok-com">' + com + '</span>';
+        if (prop) return '<span class="tok-attr">' + prop + '</span>';
+        if (hex) return '<span class="tok-str">' + hex + '</span>';
+        return m;
+      });
+    } else if (lang === "shell") {
+      out = src.split("\n").map(function(line){
+        if (/^\s*#/.test(line)) return '<span class="tok-com">' + line + '</span>';
+        return line.replace(/^(\s*)(git|cd|dig)\b/, '$1<span class="tok-cmd">$2</span>')
+                   .replace(/("[^"]*")/g, '<span class="tok-str">$1</span>');
+      }).join("\n");
+    } else if (lang === "yaml") {
+      out = src.replace(/^([\w-]+)(:)/gm, '<span class="tok-attr">$1</span>$2');
+    }
+    code.innerHTML = out;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("pre code[data-lang]"), highlight);
+
+  /* Copy buttons */
+  Array.prototype.forEach.call(document.querySelectorAll(".copy"), function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.closest(".code").querySelector("code").textContent;
+      function ok(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy"; }, 1600); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch(e){ btn.textContent = "Press Ctrl+C"; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback);
+      else fallback();
+    });
+  });
+})();
+</script>
+</body>
+</html>
