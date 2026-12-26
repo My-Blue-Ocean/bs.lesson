@@ -68,6 +68,9 @@ dialog.settings::backdrop{background:rgba(0,0,0,.5)}
 .name-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(10,auto);grid-auto-flow:column;gap:8px 20px}
 .name-grid li{display:flex;align-items:center;gap:8px}
 .name-grid label{flex:none;width:1.8em;text-align:right;color:var(--muted);font-size:.9rem}
+.key-row{margin-top:16px;font-size:.95rem}
+[hidden]{display:none!important}
+button:disabled{opacity:.6;cursor:default}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .actions .btn.ghost{margin:0}
 
@@ -253,12 +256,16 @@ footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;co
     </div>
   </form>
   <form id="listForm" hidden>
-    <p>People on this list can open the lesson. Save keeps your changes in this browser only. To change the list for everyone, copy it and replace the <code>clientList</code> line in index.html.</p>
     <ol class="name-grid" id="nameGrid"></ol>
+    <div id="keyRow" class="key-row">
+      <label class="field-label" for="keyInput">GitHub key</label>
+      <input class="field" id="keyInput" type="password" autocomplete="off" aria-describedby="keyHelp">
+      <a id="keyHelp" href="https://github.com/settings/personal-access-tokens/new?name=bs.lesson+client+list&amp;target_name=My-Blue-Ocean&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">Create a key</a>
+    </div>
     <p class="form-msg" id="listMsg" role="status"></p>
     <div class="actions">
-      <button class="btn" type="submit">Save</button>
-      <button class="btn ghost" type="button" id="copyList">Copy list for index.html</button>
+      <button class="btn" type="submit" id="saveBtn">Save</button>
+      <button class="btn ghost" type="button" id="forgetKey">Remove GitHub key</button>
       <button class="btn ghost" type="button" data-close>Close</button>
     </div>
   </form>
@@ -680,9 +687,6 @@ footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;co
 </button>
 
 <script>
-/* Names that can open the lesson, for every visitor (up to 20). */
-var clientList = ["Thomas Perdana", "Johnny Perry"];
-
 (function(){
   "use strict";
   var store = {
@@ -795,35 +799,51 @@ var clientList = ["Thomas Perdana", "Johnny Perry"];
   });
   refresh();
 
-  /* Client list: names saved in this browser apply until the published list changes */
+  /* Names that can open the lesson, read from clientList.json (up to 20) */
   var MAX_CLIENTS = 20;
-  var LIST_KEY = "bsl-clientList";
-  var publishedList = JSON.stringify(clientList);
-  try {
-    var savedList = JSON.parse(store.get(LIST_KEY));
-    if (savedList && savedList.published === publishedList && Array.isArray(savedList.names) && savedList.names.length) clientList = savedList.names;
-  } catch(e){}
+  var clientList = [];
+  function checkList(list){
+    if (!Array.isArray(list) || !list.every(function(n){ return typeof n === "string"; })) throw new Error("clientList.json is not a list of names");
+    return list;
+  }
+  function loadClientList(){
+    return fetch("clientList.json", { cache: "no-store" }).then(function(r){
+      if (!r.ok) throw new Error("clientList.json " + r.status);
+      return r.json();
+    }).then(function(list){ clientList = checkList(list); });
+  }
   function cleanName(n){ return String(n).trim().replace(/\s+/g, " "); }
   function sameName(a, b){ return cleanName(a).toLowerCase() === cleanName(b).toLowerCase(); }
 
   /* Name prompt */
   var gateName = document.getElementById("gateName");
+  var gateMsg = document.getElementById("gateMsg");
+  var gateBtn = document.querySelector("#gateForm button");
   document.getElementById("gateForm").addEventListener("submit", function(e){
     e.preventDefault();
+    if (gateBtn.disabled) return;
     var typed = cleanName(gateName.value);
-    var match = clientList.filter(function(n){ return sameName(n, typed); })[0];
-    if (!typed || !match) {
-      document.getElementById("gateMsg").textContent = typed ? "That name is not on the list. Please check the spelling and enter your full name." : "Please enter your name.";
-      gateName.focus();
-      return;
-    }
-    document.getElementById("welcome").textContent = "Welcome to " + match + ". Let's study the Bible today!";
+    if (!typed) { gateMsg.textContent = "Please enter your name."; gateName.focus(); return; }
+    gateBtn.disabled = true; gateMsg.textContent = "";
+    loadClientList().then(function(){
+      var match = clientList.filter(function(n){ return sameName(n, typed); })[0];
+      if (match) openLesson(cleanName(match));
+      else gateMsg.textContent = "That name is not on the list. Please check the spelling and enter your full name.";
+    }, function(){
+      gateMsg.textContent = "The list of names could not be loaded. Please check your connection and try again.";
+    }).then(function(){
+      gateBtn.disabled = false;
+      if (root.classList.contains("locked")) gateName.focus();
+    });
+  });
+  function openLesson(name){
+    document.getElementById("welcome").textContent = "Welcome to " + name + ". Let's study the Bible today!";
     root.classList.remove("locked");
     var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView({ behavior: "instant" });
     onScroll(); spy();
     document.querySelector(".brand").focus({ preventScroll: true });
-  });
+  }
 
   /* Settings */
   var SETTINGS_PASSWORD = "thomputer";
@@ -841,6 +861,42 @@ var clientList = ["Thomas Perdana", "Johnny Perry"];
     label.htmlFor = input.id; label.textContent = i + "."; input.setAttribute("aria-label", "Name " + i);
     li.appendChild(label); li.appendChild(input); nameGrid.appendChild(li); nameInputs.push(input);
   }
+
+  /* Settings saves clientList.json on GitHub */
+  var FILE_API = "https://api.github.com/repos/My-Blue-Ocean/bs.lesson/contents/clientList.json";
+  var BRANCH = "main";
+  var KEY_STORE = "bsl-github-key";
+  var keyInput = document.getElementById("keyInput");
+  var saveBtn = document.getElementById("saveBtn");
+  var githubKey = store.get(KEY_STORE) || "";
+  function setKey(k){
+    githubKey = k; store.set(KEY_STORE, k); keyInput.value = "";
+    document.getElementById("keyRow").hidden = !!k;
+    document.getElementById("forgetKey").hidden = !k;
+  }
+  function github(method, key, body){
+    var headers = { "Accept": "application/vnd.github+json" };
+    if (key) headers.Authorization = "Bearer " + key;
+    return fetch(FILE_API + (method === "GET" ? "?ref=" + BRANCH : ""), { method: method, headers: headers, cache: "no-store", body: body && JSON.stringify(body) })
+      .then(function(r){
+        if (r.ok) return r.json();
+        var err = new Error("GitHub " + r.status); err.status = r.status; throw err;
+      });
+  }
+  function readFile(key){
+    return github("GET", key).then(function(file){
+      var bytes = Uint8Array.from(atob(file.content.replace(/\s/g, "")), function(c){ return c.charCodeAt(0); });
+      return { sha: file.sha, names: checkList(JSON.parse(new TextDecoder().decode(bytes))) };
+    });
+  }
+  function writeFile(key, file, names){
+    var bin = "";
+    new TextEncoder().encode(JSON.stringify(names, null, 2) + "\n").forEach(function(b){ bin += String.fromCharCode(b); });
+    return github("PUT", key, { message: "Update clientList from Settings", content: btoa(bin), sha: file.sha, branch: BRANCH });
+  }
+  function sameList(a, b){ return JSON.stringify(a) === JSON.stringify(b); }
+  function setBusy(busy){ saveBtn.disabled = busy; nameInputs.forEach(function(el){ el.disabled = busy; }); }
+
   function fillNames(){ nameInputs.forEach(function(el, n){ el.value = clientList[n] || ""; }); }
   /* Returns the names typed in the form, or null after showing what to fix */
   function readNames(){
@@ -872,27 +928,47 @@ var clientList = ["Thomas Perdana", "Johnny Perry"];
       passInput.select();
       return;
     }
-    fillNames(); listMsg.textContent = "";
     passForm.hidden = true; listForm.hidden = false;
-    nameInputs[0].focus();
+    setKey(githubKey); fillNames(); setBusy(true);
+    listMsg.textContent = "Loading the list…";
+    readFile(githubKey).catch(function(err){
+      if (!githubKey || err.status !== 401) throw err;
+      setKey("");
+      return readFile("");
+    }).then(function(file){
+      clientList = file.names; fillNames(); listMsg.textContent = "";
+    }).catch(function(){
+      listMsg.textContent = "Could not load the latest list from GitHub. This one may be out of date.";
+    }).then(function(){ setBusy(false); nameInputs[0].focus(); });
+  });
+  document.getElementById("forgetKey").addEventListener("click", function(){
+    setKey(""); listMsg.textContent = "GitHub key removed from this browser."; keyInput.focus();
   });
   listForm.addEventListener("submit", function(e){
     e.preventDefault();
     var names = readNames();
     if (!names) return;
-    clientList = names;
-    fillNames();
-    var value = JSON.stringify({ published: publishedList, names: names });
-    store.set(LIST_KEY, value);
-    listMsg.textContent = store.get(LIST_KEY) === value ? "Saved in this browser." : "This browser blocked saving, so the change lasts only until you reload.";
-  });
-  document.getElementById("copyList").addEventListener("click", function(){
-    var names = readNames();
-    if (!names) return;
-    var line = "var clientList = [" + names.map(function(n){ return JSON.stringify(n).replace(/</g, "\\u003c"); }).join(", ") + "];";
-    function manual(){ window.prompt("Copy this line:", line); }
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(line).then(function(){ listMsg.textContent = "Copied. Paste it over the clientList line in index.html."; }, manual);
-    else manual();
+    var key = githubKey || keyInput.value.trim();
+    if (!key) { listMsg.textContent = "Enter your GitHub key to save."; keyInput.focus(); return; }
+    setBusy(true); listMsg.textContent = "Saving…";
+    readFile(key).then(function(file){
+      if (!sameList(file.names, clientList)) {
+        clientList = file.names; fillNames();
+        listMsg.textContent = "The list was changed somewhere else. The latest one is now shown, so please make your change again.";
+        return;
+      }
+      return (sameList(file.names, names) ? Promise.resolve() : writeFile(key, file, names)).then(function(){
+        clientList = names; fillNames(); if (key !== githubKey) setKey(key);
+        listMsg.textContent = "Saved in clientList.json. Visitors will see it in a minute or two.";
+      });
+    }).catch(function(err){
+      if (err.status === 401) setKey("");
+      listMsg.textContent = "Not saved. " + (
+        err.status === 401 ? "GitHub did not accept the key. It may be mistyped or expired." :
+        err.status === 403 || err.status === 404 ? "This key cannot change bs.lesson. It needs Contents: Read and write on that repository." :
+        err.status === 409 ? "The file changed while saving. Please press Save again." :
+        "Could not reach or update GitHub. Please try again.");
+    }).then(function(){ setBusy(false); });
   });
 
   /* Syntax coloring (works on already-escaped text) */
