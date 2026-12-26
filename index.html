@@ -687,10 +687,6 @@ footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;co
 </button>
 
 <script>
-/* Names that can open the lesson, for every visitor (up to 20).
-   Settings rewrites the next line on GitHub, so keep it on one line. */
-var clientList = ["Thomas Perdana", "Johnny Perry"];
-
 (function(){
   "use strict";
   var store = {
@@ -803,28 +799,51 @@ var clientList = ["Thomas Perdana", "Johnny Perry"];
   });
   refresh();
 
+  /* Names that can open the lesson, read from clientList.json (up to 20) */
   var MAX_CLIENTS = 20;
+  var clientList = [];
+  function checkList(list){
+    if (!Array.isArray(list) || !list.every(function(n){ return typeof n === "string"; })) throw new Error("clientList.json is not a list of names");
+    return list;
+  }
+  function loadClientList(){
+    return fetch("clientList.json", { cache: "no-store" }).then(function(r){
+      if (!r.ok) throw new Error("clientList.json " + r.status);
+      return r.json();
+    }).then(function(list){ clientList = checkList(list); });
+  }
   function cleanName(n){ return String(n).trim().replace(/\s+/g, " "); }
   function sameName(a, b){ return cleanName(a).toLowerCase() === cleanName(b).toLowerCase(); }
 
   /* Name prompt */
   var gateName = document.getElementById("gateName");
+  var gateMsg = document.getElementById("gateMsg");
+  var gateBtn = document.querySelector("#gateForm button");
   document.getElementById("gateForm").addEventListener("submit", function(e){
     e.preventDefault();
+    if (gateBtn.disabled) return;
     var typed = cleanName(gateName.value);
-    var match = clientList.filter(function(n){ return sameName(n, typed); })[0];
-    if (!typed || !match) {
-      document.getElementById("gateMsg").textContent = typed ? "That name is not on the list. Please check the spelling and enter your full name." : "Please enter your name.";
-      gateName.focus();
-      return;
-    }
-    document.getElementById("welcome").textContent = "Welcome to " + match + ". Let's study the Bible today!";
+    if (!typed) { gateMsg.textContent = "Please enter your name."; gateName.focus(); return; }
+    gateBtn.disabled = true; gateMsg.textContent = "";
+    loadClientList().then(function(){
+      var match = clientList.filter(function(n){ return sameName(n, typed); })[0];
+      if (match) openLesson(cleanName(match));
+      else gateMsg.textContent = "That name is not on the list. Please check the spelling and enter your full name.";
+    }, function(){
+      gateMsg.textContent = "The list of names could not be loaded. Please check your connection and try again.";
+    }).then(function(){
+      gateBtn.disabled = false;
+      if (root.classList.contains("locked")) gateName.focus();
+    });
+  });
+  function openLesson(name){
+    document.getElementById("welcome").textContent = "Welcome to " + name + ". Let's study the Bible today!";
     root.classList.remove("locked");
     var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView({ behavior: "instant" });
     onScroll(); spy();
     document.querySelector(".brand").focus({ preventScroll: true });
-  });
+  }
 
   /* Settings */
   var SETTINGS_PASSWORD = "thomputer";
@@ -843,10 +862,9 @@ var clientList = ["Thomas Perdana", "Johnny Perry"];
     li.appendChild(label); li.appendChild(input); nameGrid.appendChild(li); nameInputs.push(input);
   }
 
-  /* The published index.html on GitHub, where clientList is saved */
-  var FILE_API = "https://api.github.com/repos/My-Blue-Ocean/bs.lesson/contents/index.html";
+  /* Settings saves clientList.json on GitHub */
+  var FILE_API = "https://api.github.com/repos/My-Blue-Ocean/bs.lesson/contents/clientList.json";
   var BRANCH = "main";
-  var LIST_LINE = /^var clientList = (\[.*\]);$/m;
   var KEY_STORE = "bsl-github-key";
   var keyInput = document.getElementById("keyInput");
   var saveBtn = document.getElementById("saveBtn");
@@ -868,14 +886,12 @@ var clientList = ["Thomas Perdana", "Johnny Perry"];
   function readFile(key){
     return github("GET", key).then(function(file){
       var bytes = Uint8Array.from(atob(file.content.replace(/\s/g, "")), function(c){ return c.charCodeAt(0); });
-      var html = new TextDecoder("utf-8", { ignoreBOM: true }).decode(bytes);
-      return { sha: file.sha, html: html, names: JSON.parse(LIST_LINE.exec(html)[1]) };
+      return { sha: file.sha, names: checkList(JSON.parse(new TextDecoder().decode(bytes))) };
     });
   }
   function writeFile(key, file, names){
-    var line = "var clientList = [" + names.map(function(n){ return JSON.stringify(n).replace(/</g, "\\u003c"); }).join(", ") + "];";
     var bin = "";
-    new TextEncoder().encode(file.html.replace(LIST_LINE, function(){ return line; })).forEach(function(b){ bin += String.fromCharCode(b); });
+    new TextEncoder().encode(JSON.stringify(names, null, 2) + "\n").forEach(function(b){ bin += String.fromCharCode(b); });
     return github("PUT", key, { message: "Update clientList from Settings", content: btoa(bin), sha: file.sha, branch: BRANCH });
   }
   function sameList(a, b){ return JSON.stringify(a) === JSON.stringify(b); }
@@ -943,7 +959,7 @@ var clientList = ["Thomas Perdana", "Johnny Perry"];
       }
       return (sameList(file.names, names) ? Promise.resolve() : writeFile(key, file, names)).then(function(){
         clientList = names; fillNames(); if (key !== githubKey) setKey(key);
-        listMsg.textContent = "Saved in index.html. Visitors will see it in a minute or two.";
+        listMsg.textContent = "Saved in clientList.json. Visitors will see it in a minute or two.";
       });
     }).catch(function(err){
       if (err.status === 401) setKey("");
