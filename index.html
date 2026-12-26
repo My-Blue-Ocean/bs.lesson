@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,9 +45,31 @@ header.top{position:sticky;top:0;z-index:50;height:var(--header-h);display:flex;
 .top .spacer{flex:1}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border-radius:10px;
   border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem;cursor:pointer}
+.icon-btn svg{flex:none}
 .icon-btn:hover{border-color:var(--brand)}
 #menuBtn{display:none}
 .progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+
+/* Welcome banner, name prompt, settings */
+.locked body > :not(#gate){display:none!important}
+html:not(.locked) #gate{display:none}
+.welcome{margin:0;padding:10px 20px;background:var(--brand-soft);color:var(--text);text-align:center;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.panel{width:100%;max-width:440px;padding:32px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.panel h1,.settings h2{margin:0 0 8px;font-size:1.5rem;line-height:1.25}
+.panel p,.settings p{margin:0 0 16px;color:var(--muted);font-size:.95rem}
+.field{width:100%;min-width:0;height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--muted);background:var(--bg);color:var(--text);font:inherit}
+.field-label{display:block;margin-bottom:6px;font-weight:600}
+.panel .form-msg,.settings .form-msg{min-height:1.5em;margin:8px 0;color:var(--warn);font-weight:600}
+button.btn{border:1px solid var(--brand);font:inherit;font-weight:600;cursor:pointer}
+[data-theme="dark"] button.btn:not(.ghost){color:#14171c}
+dialog.settings{width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;padding:28px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+dialog.settings::backdrop{background:rgba(0,0,0,.5)}
+.name-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(10,auto);grid-auto-flow:column;gap:8px 20px}
+.name-grid li{display:flex;align-items:center;gap:8px}
+.name-grid label{flex:none;width:1.8em;text-align:right;color:var(--muted);font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.actions .btn.ghost{margin:0}
 
 /* Layout */
 .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 20px}
@@ -152,10 +174,10 @@ footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;co
 @media (max-width:960px){
   .layout{grid-template-columns:1fr;gap:0}
   #menuBtn{display:inline-flex}
-  nav.toc{position:fixed;top:var(--header-h);left:0;bottom:0;width:min(320px,85vw);max-height:none;background:var(--surface);border-right:1px solid var(--border);
+  nav.toc{position:fixed;top:var(--menu-top,var(--header-h));left:0;bottom:0;width:min(320px,85vw);max-height:none;background:var(--surface);border-right:1px solid var(--border);
     padding:16px 10px 40px;transform:translateX(-105%);transition:transform .25s;z-index:45;box-shadow:var(--shadow)}
   nav.toc.open{transform:none}
-  .scrim{position:fixed;inset:var(--header-h) 0 0 0;background:rgba(0,0,0,.35);z-index:44;display:none}
+  .scrim{position:fixed;inset:var(--menu-top,var(--header-h)) 0 0 0;background:rgba(0,0,0,.35);z-index:44;display:none}
   .scrim.show{display:block}
   .hero{grid-template-columns:1fr;padding:32px 24px}
   .hero > svg{max-width:340px;margin:0 auto}
@@ -163,7 +185,9 @@ footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;co
 @media (max-width:600px){
   body{font-size:17px}
   section.level{padding:24px 18px}
-  .brand .long{display:none}
+  .brand .long,#themeLabel{display:none}
+  .name-grid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+  dialog.settings{padding:20px}
   .btn.ghost{margin:10px 0 0}
   dl.gloss{grid-template-columns:1fr}
   dl.gloss dt{border-bottom:none;padding-bottom:0}
@@ -181,7 +205,21 @@ footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;co
 </style>
 </head>
 <body>
+<div id="gate">
+  <form class="panel" id="gateForm">
+    <h1>Bible Study Methods</h1>
+    <p>Please enter your name to open the lesson.</p>
+    <label class="field-label" for="gateName">Your name</label>
+    <input class="field" id="gateName" type="text" autocomplete="name" aria-describedby="gateMsg" autofocus>
+    <p class="form-msg" id="gateMsg" role="alert"></p>
+    <button class="btn" type="submit">Open the lesson</button>
+    <noscript><p class="form-msg">Please turn on JavaScript to open this lesson.</p></noscript>
+  </form>
+</div>
+
 <a class="skip" href="#content">Skip to main content</a>
+
+<p class="welcome" id="welcome"></p>
 
 <header class="top">
   <button class="icon-btn" id="menuBtn" aria-label="Open table of contents" aria-expanded="false" aria-controls="toc">
@@ -196,9 +234,35 @@ footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;co
     <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <span id="themeLabel">Dark</span>
   </button>
+  <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.09 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 7.1l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.9 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </button>
   <div class="progress" id="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 </header>
 <div class="scrim" id="scrim"></div>
+
+<dialog class="settings" id="settings" aria-labelledby="settingsTitle">
+  <h2 id="settingsTitle">Settings</h2>
+  <form id="passForm">
+    <label class="field-label" for="passInput">Password</label>
+    <input class="field" id="passInput" type="password" autocomplete="off" aria-describedby="passMsg">
+    <p class="form-msg" id="passMsg" role="alert"></p>
+    <div class="actions">
+      <button class="btn" type="submit">Open settings</button>
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+    </div>
+  </form>
+  <form id="listForm" hidden>
+    <p>People on this list can open the lesson. Save keeps your changes in this browser only. To change the list for everyone, copy it and replace the <code>clientList</code> line in index.html.</p>
+    <ol class="name-grid" id="nameGrid"></ol>
+    <p class="form-msg" id="listMsg" role="status"></p>
+    <div class="actions">
+      <button class="btn" type="submit">Save</button>
+      <button class="btn ghost" type="button" id="copyList">Copy list for index.html</button>
+      <button class="btn ghost" type="button" data-close>Close</button>
+    </div>
+  </form>
+</dialog>
 
 <div class="layout" id="top">
   <nav class="toc" id="toc" aria-label="Table of contents">
@@ -616,6 +680,9 @@ footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;co
 </button>
 
 <script>
+/* Names that can open the lesson, for every visitor (up to 20). */
+var clientList = ["Thomas Perdana", "Johnny Perry"];
+
 (function(){
   "use strict";
   var store = {
@@ -649,7 +716,11 @@ footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;co
   var menuBtn = document.getElementById("menuBtn");
   var toc = document.getElementById("toc");
   var scrim = document.getElementById("scrim");
+  function placeMenu(){
+    root.style.setProperty("--menu-top", Math.max(0, document.querySelector("header.top").getBoundingClientRect().bottom) + "px");
+  }
   function setMenu(open){
+    placeMenu();
     toc.classList.toggle("open", open);
     scrim.classList.toggle("show", open);
     menuBtn.setAttribute("aria-expanded", String(open));
@@ -664,6 +735,7 @@ footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;co
   var bar = document.getElementById("progress");
   var toTop = document.getElementById("toTop");
   function onScroll(){
+    placeMenu();
     var h = document.documentElement.scrollHeight - window.innerHeight;
     var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
     bar.style.width = pct + "%";
@@ -722,6 +794,106 @@ footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;co
     });
   });
   refresh();
+
+  /* Client list: names saved in this browser apply until the published list changes */
+  var MAX_CLIENTS = 20;
+  var LIST_KEY = "bsl-clientList";
+  var publishedList = JSON.stringify(clientList);
+  try {
+    var savedList = JSON.parse(store.get(LIST_KEY));
+    if (savedList && savedList.published === publishedList && Array.isArray(savedList.names) && savedList.names.length) clientList = savedList.names;
+  } catch(e){}
+  function cleanName(n){ return String(n).trim().replace(/\s+/g, " "); }
+  function sameName(a, b){ return cleanName(a).toLowerCase() === cleanName(b).toLowerCase(); }
+
+  /* Name prompt */
+  var gateName = document.getElementById("gateName");
+  document.getElementById("gateForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var typed = cleanName(gateName.value);
+    var match = clientList.filter(function(n){ return sameName(n, typed); })[0];
+    if (!typed || !match) {
+      document.getElementById("gateMsg").textContent = typed ? "That name is not on the list. Please check the spelling and enter your full name." : "Please enter your name.";
+      gateName.focus();
+      return;
+    }
+    document.getElementById("welcome").textContent = "Welcome to " + match + ". Let's study the Bible today!";
+    root.classList.remove("locked");
+    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    onScroll(); spy();
+    document.querySelector(".brand").focus({ preventScroll: true });
+  });
+
+  /* Settings */
+  var SETTINGS_PASSWORD = "thomputer";
+  var settings = document.getElementById("settings");
+  var passForm = document.getElementById("passForm");
+  var passInput = document.getElementById("passInput");
+  var passMsg = document.getElementById("passMsg");
+  var listForm = document.getElementById("listForm");
+  var listMsg = document.getElementById("listMsg");
+  var nameGrid = document.getElementById("nameGrid");
+  var nameInputs = [];
+  for (var i = 1; i <= MAX_CLIENTS; i++) {
+    var li = document.createElement("li"), label = document.createElement("label"), input = document.createElement("input");
+    input.id = "client-" + i; input.type = "text"; input.className = "field"; input.maxLength = 80; input.autocomplete = "off";
+    label.htmlFor = input.id; label.textContent = i + "."; input.setAttribute("aria-label", "Name " + i);
+    li.appendChild(label); li.appendChild(input); nameGrid.appendChild(li); nameInputs.push(input);
+  }
+  function fillNames(){ nameInputs.forEach(function(el, n){ el.value = clientList[n] || ""; }); }
+  /* Returns the names typed in the form, or null after showing what to fix */
+  function readNames(){
+    var names = [], repeated = "";
+    nameInputs.forEach(function(el){
+      var n = cleanName(el.value);
+      if (!n) return;
+      if (names.some(function(x){ return sameName(x, n); })) repeated = n;
+      names.push(n);
+    });
+    if (repeated) { listMsg.textContent = repeated + " is on the list twice."; return null; }
+    if (!names.length) { listMsg.textContent = "Keep at least one name, or nobody can open the lesson."; return null; }
+    return names;
+  }
+  document.getElementById("settingsBtn").addEventListener("click", function(){
+    setMenu(false);
+    passForm.hidden = false; listForm.hidden = true;
+    passInput.value = ""; passMsg.textContent = "";
+    settings.showModal();
+    passInput.focus();
+  });
+  Array.prototype.forEach.call(settings.querySelectorAll("[data-close]"), function(btn){
+    btn.addEventListener("click", function(){ settings.close(); });
+  });
+  passForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (passInput.value !== SETTINGS_PASSWORD) {
+      passMsg.textContent = "Wrong password. Please try again.";
+      passInput.select();
+      return;
+    }
+    fillNames(); listMsg.textContent = "";
+    passForm.hidden = true; listForm.hidden = false;
+    nameInputs[0].focus();
+  });
+  listForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var names = readNames();
+    if (!names) return;
+    clientList = names;
+    fillNames();
+    var value = JSON.stringify({ published: publishedList, names: names });
+    store.set(LIST_KEY, value);
+    listMsg.textContent = store.get(LIST_KEY) === value ? "Saved in this browser." : "This browser blocked saving, so the change lasts only until you reload.";
+  });
+  document.getElementById("copyList").addEventListener("click", function(){
+    var names = readNames();
+    if (!names) return;
+    var line = "var clientList = [" + names.map(function(n){ return JSON.stringify(n).replace(/</g, "\\u003c"); }).join(", ") + "];";
+    function manual(){ window.prompt("Copy this line:", line); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(line).then(function(){ listMsg.textContent = "Copied. Paste it over the clientList line in index.html."; }, manual);
+    else manual();
+  });
 
   /* Syntax coloring (works on already-escaped text) */
   function highlight(code){
